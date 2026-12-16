@@ -608,7 +608,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-a="wp"]');
  if(b.dataset.w==='x')o.remove();else if(b.dataset.w==='p'){W.t='p';W.id=b.dataset.id;wsave();wpApply();o.querySelectorAll('.wsw').forEach(x=>x.classList.toggle('on',x===b))}});
 document.addEventListener('input',e=>{const w=e.target.dataset.w;if(w==='dim'){W.dim=e.target.value/100;setTone();wsave()}else if(w==='blur'){W.blur=+e.target.value;setTone();wsave()}});
 document.addEventListener('change',async e=>{const w=e.target.dataset.w,f=e.target.files&&e.target.files[0];if(!f||(w!=='fi'&&w!=='fv'))return;
- if(f.size>300*1024*1024)return toast('File quá lớn (tối đa khoảng 300 MB)');
+ if(f.size>1024*1024*1024)return toast('File quá lớn (tối đa khoảng 1 GB)');
  try{await dbs(f);W.t=w==='fv'?'v':'i';wsave();await wpApply();$('#wps')&&$('#wps').querySelectorAll('.wsw').forEach(x=>x.classList.remove('on'))}catch(x){toast('Không lưu được file hình nền')}e.target.value=''});
 wpApply();
 </script></body></html>
