@@ -284,11 +284,60 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--primary)}
 }
 @media(max-width:390px){.topbar{padding-inline:10px}.icon-action.danger{display:none}.page-intro{gap:8px}.page-count{font-size:0}.page-count svg{width:17px;height:17px}.choice-row button{padding:6px 9px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* ===== HÌNH NỀN + KÍNH MỜ (thêm mới) ===== */
+html{background:#12132b}body{background:transparent!important}
+#wp{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#12132b center/cover no-repeat}
+#wp:after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,.12);pointer-events:none}
+#wp video,#wp .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wa{background:linear-gradient(120deg,#ff9a9e,#a18cd1,#5ee7df,#b490ca)!important;background-size:400% 400%!important;animation:wpd 22s ease infinite}
+@keyframes wpd{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.wb i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.7;width:55vmax;height:55vmax;animation:wpf 20s ease-in-out infinite alternate}
+.wb i:nth-child(1){left:-10%;top:-25%;background:#7c5cff}.wb i:nth-child(2){right:-12%;top:15%;background:#12c2e9;animation-delay:-7s}.wb i:nth-child(3){left:25%;bottom:-35%;background:#f64f9b;animation-delay:-13s}
+@keyframes wpf{to{transform:translate(10vmax,7vmax) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.wa,.wb i{animation:none}}
+:root[data-tone=dark]{color-scheme:dark;--bg:transparent;--surface:rgba(20,22,44,.5);--surface-strong:rgba(22,24,48,.88);--surface-2:rgba(255,255,255,.09);--surface-3:rgba(255,255,255,.15);--chip:rgba(255,255,255,.13);--line:rgba(255,255,255,.17);--line-strong:rgba(255,255,255,.28);--text:#f6f7ff;--muted:rgba(232,235,255,.74);--primary:#a99fff;--primary-hover:#bcb4ff;--primary-soft:rgba(169,159,255,.24);--primary-ink:#d8d3ff;--sidebar:rgba(14,15,34,.48);--sidebar-muted:rgba(232,235,255,.74);--sidebar-hover:rgba(255,255,255,.13);--success:#6fe0b4;--success-soft:rgba(60,200,150,.22);--danger:#ff9aa8;--danger-soft:rgba(255,100,120,.22);--warning:#f2c97a;--warning-soft:rgba(240,198,115,.22)}
+:root[data-tone=light]{color-scheme:light;--bg:transparent;--surface:rgba(255,255,255,.6);--surface-strong:rgba(255,255,255,.92);--surface-2:rgba(255,255,255,.5);--surface-3:rgba(255,255,255,.75);--chip:rgba(255,255,255,.75);--line:rgba(30,35,70,.13);--line-strong:rgba(30,35,70,.22);--text:#1c2040;--muted:#4f5578;--primary:#5b4ee0;--primary-hover:#4a3dc8;--primary-soft:rgba(91,78,224,.15);--primary-ink:#4a3dc8;--sidebar:rgba(255,255,255,.52);--sidebar-muted:#4f5578;--sidebar-hover:rgba(255,255,255,.75);--success:#0f8a63;--success-soft:rgba(22,155,114,.16);--danger:#c93a50;--danger-soft:rgba(217,88,106,.16);--warning:#9a6a14;--warning-soft:rgba(188,132,38,.16)}
+.sidebar,.topbar{background:var(--sidebar)!important;border-color:var(--line)!important}
+.sidebar,.topbar,.card,.filter-panel,.deck-field,.question-navigator,.empty-state,.sidebar-note{-webkit-backdrop-filter:blur(var(--blur,18px)) saturate(1.5);backdrop-filter:blur(var(--blur,18px)) saturate(1.5)}
+.mod{background:var(--surface-strong)!important}
+.result-hero,.flashcard-question{background:var(--surface-2)!important;border-color:var(--line)!important}
+.sidebar,.brand,.brand-name,.side-nav button:hover,.side-nav button.on{color:var(--text)!important}
+.brand-caption,.side-label,.side-nav button,.side-foot,.sidebar-note p{color:var(--muted)}
+.side-nav button.on{background:var(--primary-soft)!important;border-color:var(--primary)!important;box-shadow:none!important}
+.side-nav button svg{box-sizing:content-box;width:18px;height:18px;padding:8px;border-radius:12px;background:var(--chip);border:1px solid var(--line);color:var(--text)}
+.side-nav button.on svg{background:var(--primary);border-color:transparent;color:#fff}
+svg .d{fill:currentColor;fill-opacity:.22;stroke:none}
+.wps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin:14px 0}
+.wsw{position:relative;height:66px;border-radius:14px;border:2px solid transparent;cursor:pointer;padding:0;overflow:hidden;background-size:cover}
+.wsw.on{border-color:var(--primary);outline:3px solid var(--primary-soft)}
+.wsw small{position:absolute;left:7px;bottom:5px;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.wsw em{position:absolute;right:5px;top:5px;font:700 9px/1 sans-serif;color:#fff;background:rgba(0,0,0,.5);padding:3px 5px;border-radius:6px}
+.wrow{display:flex;align-items:center;gap:12px;margin:12px 0;font-size:13px;color:var(--text)}.wrow span{width:104px}.wrow input{flex:1}
+.wbtn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface-2);color:var(--text);font-weight:700;font-size:13px;cursor:pointer}
+.wbtn svg{width:18px;height:18px}
+select,input,textarea,.icon-action{background-color:var(--surface-2)!important;color:var(--text)}
+.icon-action{color:var(--muted)}.icon-action:hover{background-color:var(--primary-soft)!important;color:var(--primary)}
+select:hover,input:hover,textarea:hover{border-color:var(--primary)}
+select option{background:#fff;color:#1c2040}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+.page-count{background-color:var(--surface-2)!important;border-color:var(--line)!important;color:var(--text)!important}
+.side-nav button{justify-content:flex-start}
+.setting-card,.io-panel,.score-ring{background-color:var(--surface)!important;border-color:var(--line)!important;-webkit-backdrop-filter:blur(var(--blur,18px));backdrop-filter:blur(var(--blur,18px))}
+button,.btn{background-color:var(--surface-2);color:var(--text);border-color:var(--line-strong)}
+button:hover:not(:disabled):not(.p):not(.on):not(.d),.btn:hover{background-color:var(--surface-3);color:var(--primary-ink);border-color:var(--primary)}
+button.on{background-color:var(--primary-soft)!important;border-color:var(--primary)!important;color:var(--primary-ink)!important}
+button.d{background-color:var(--danger-soft)!important;border-color:transparent!important;color:var(--danger)!important}
+.opt{background-color:var(--surface-2)!important;color:var(--text)}
+button.opt:hover:not(.sel):not(.ok):not(.no){background-color:var(--surface-3)!important}
+.opt.sel{background-color:var(--primary-soft)!important;border-color:var(--primary)!important;color:var(--primary-ink)!important}
+.opt.ok{border-color:var(--success)!important;color:var(--success)!important}.opt.no{border-color:var(--danger)!important;color:var(--danger)!important}
+.question-index{background-color:var(--surface-3)!important}.entry-chevron{color:var(--muted)}
+.upload-zone{background-color:var(--surface-2)!important;border-color:var(--line-strong)!important;color:var(--text)}.upload-zone:hover{background-color:var(--primary-soft)!important}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-</head><body><div id="app"></div><div id="modal"></div><div id="toast"></div>
+</head><body><div id="wp"></div><div id="app"></div><div id="modal"></div><div id="toast"></div>
 <script>
 // ===== DỮ LIỆU & TIỆN ÍCH =====
 const uid=()=>Math.random().toString(36).slice(2,9),$=s=>document.querySelector(s),LET='ABCDEFGH',K='quizweb_v1';
@@ -356,19 +405,21 @@ function fromLines(L){const Q=[],qre=/^(?:câu|question|q)\s*(\d+)\s*[:.)\-–]?
   return mk(c.q.trim(),c.o.map(s=>s.trim()),(a||[]).filter(i=>i<c.o.length))})}
 
 // ===== GIAO DIỆN CHUNG =====
-function ico(n){const p={
- spark:'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/>',
- edit:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15M8 7h8M8 11h7"/>',
- quick:'<path d="m9 11 3 3L22 4"/><path d="M20 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/><path d="M7 8h3"/>',
- practice:'<path d="M3 8.5 12 4l9 4.5-9 4.5z"/><path d="M7 11v5c3 2.5 7 2.5 10 0v-5M21 9v6"/>',
- folder:'<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/>',
- plus:'<path d="M12 5v14M5 12h14"/>',
- pencil:'<path d="m16 4 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16z"/>',
- trash:'<path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/>',
- chevron:'<path d="m9 18 6-6-6-6"/>',
- upload:'<path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',
- info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>'
- };return `<svg viewBox="0 0 24 24" aria-hidden="true">${p[n]||p.spark}</svg>`}
+function ico(n){const P={ // [phần tô nhẹ (duotone), nét viền]
+ spark:['m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z','<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/>'],
+ edit:['M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z','<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15M8 7h8M8 11h7"/>'],
+ quick:['M5 3h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z','<path d="m9 11 3 3L22 4"/><path d="M20 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/><path d="M7 8h3"/>'],
+ practice:['M3 8.5 12 4l9 4.5-9 4.5z','<path d="M3 8.5 12 4l9 4.5-9 4.5z"/><path d="M7 11v5c3 2.5 7 2.5 10 0v-5M21 9v6"/>'],
+ folder:['M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z','<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/>'],
+ plus:['','<path d="M12 5v14M5 12h14"/>'],
+ pencil:['','<path d="m16 4 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16z"/>'],
+ trash:['M6 6h12l-1 14H7z','<path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/>'],
+ chevron:['','<path d="m9 18 6-6-6-6"/>'],
+ upload:['M4 16h16v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z','<path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>'],
+ info:['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z','<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>'],
+ image:['M6 4h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z','<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/>'],
+ play:['M8 5v14l11-7z','<path d="M8 5v14l11-7z"/>']};
+ const p=P[n]||P.spark;return `<svg viewBox="0 0 24 24" aria-hidden="true">${p[0]?`<path class="d" d="${p[0]}"/>`:''}${p[1]}</svg>`}
 function R(){const d=D(),meta={
  edit:['Thư viện câu hỏi','Quản lý, tìm kiếm và chỉnh sửa toàn bộ câu hỏi của bạn.','CONTENT LIBRARY'],
  quick:['Hoàn thiện đáp án','Gán đáp án đúng cho những câu hỏi đang còn trống.','ANSWER KEY'],
@@ -388,6 +439,7 @@ function R(){const d=D(),meta={
   <header class="topbar"><div><div class="topbar-kicker">STUDY WORKSPACE</div><div class="topbar-context">Xin chào, cùng học tập nhé!</div></div>
    <div class="topbar-actions"><label class="deck-field"><span>BỘ ĐỀ</span><select data-c="deck" aria-label="Chọn bộ đề">${S.decks.map(x=>`<option value="${x.id}" ${x.id===d.id?'selected':''}>${esc(x.name)} (${x.qs.length})</option>`).join('')}</select></label>
    <button class="top-action" data-a="nd" title="Tạo bộ đề mới"><span class="plus">+</span><span>Bộ đề mới</span></button>
+   <button class="icon-action" data-a="wp" title="Hình nền" aria-label="Hình nền">${ico('image')}</button>
    <button class="icon-action" data-a="rd" title="Đổi tên bộ đề" aria-label="Đổi tên bộ đề">${ico('pencil')}</button>
    <button class="icon-action danger" data-a="dd" title="Xóa bộ đề" aria-label="Xóa bộ đề">${ico('trash')}</button></div>
   </header>
@@ -519,4 +571,44 @@ document.addEventListener('keydown',e=>{if(E||/INPUT|TEXTAREA|SELECT/.test(e.tar
  if(V==='quick'&&j>=0&&e.key.length===1){const b=document.querySelector(`[data-a="qk"][data-j="${j}"]`);b&&b.click()}
  else if(V==='prac'&&P&&!P.end&&P.mode!=='card'){if(j>=0&&e.key.length===1){const b=document.querySelectorAll('[data-a="pk"]')[j];b&&b.click()}else if(e.key==='ArrowRight')A.nx();else if(e.key==='ArrowLeft')A.pv()}});
 R();
+
+// ===== HÌNH NỀN (ảnh / GIF / video / động) =====
+const WK='quizweb_wp',PR=[
+ {id:'aurora',n:'Cực quang',k:1,l:.12,sw:'linear-gradient(135deg,#0f1030,#7c5cff,#12c2e9)'},
+ {id:'flow',n:'Màu trôi',k:2,l:.72,sw:'linear-gradient(120deg,#ff9a9e,#a18cd1,#5ee7df)'},
+ {id:'dusk',n:'Hoàng hôn',l:.25,bg:'linear-gradient(160deg,#2b1055,#7597de)'},
+ {id:'ocean',n:'Đại dương',l:.18,bg:'linear-gradient(160deg,#0f2027,#203a43,#2c5364)'},
+ {id:'ink',n:'Đêm',l:.05,bg:'#0e1020'},
+ {id:'sakura',n:'Hoa anh đào',l:.8,bg:'linear-gradient(135deg,#fbc2eb,#a6c1ee)'},
+ {id:'sage',n:'Cỏ non',l:.8,bg:'linear-gradient(135deg,#d4fc79,#96e6a1)'},
+ {id:'peach',n:'Đào',l:.85,bg:'linear-gradient(135deg,#ffecd2,#fcb69f)'}];
+PR.forEach(p=>p.sw=p.sw||p.bg);
+let W=Object.assign({t:'p',id:'aurora',dim:.12,blur:18},(()=>{try{return JSON.parse(localStorage.getItem(WK))}catch(e){}})()||{}),WU=null,WL=.12;
+const wsave=()=>{try{localStorage.setItem(WK,JSON.stringify(W))}catch(e){}};
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('quizweb_media',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=no});
+const dbs=async v=>{const d=await idb();return new Promise((ok,no)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(v,'cur');t.oncomplete=ok;t.onerror=no})};
+const dbg=async()=>{try{const d=await idb();return await new Promise(ok=>{const q=d.transaction('f').objectStore('f').get('cur');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}};
+function setTone(l){if(l!=null)WL=l;const r=document.documentElement;r.style.setProperty('--dim',W.dim);r.style.setProperty('--blur',W.blur+'px');r.dataset.tone=WL*(1-W.dim)>.5?'light':'dark'}
+function lum(el){return new Promise(ok=>{const f=()=>{try{const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.drawImage(el,0,0,16,16);const d=x.getImageData(0,0,16,16).data;let s=0;for(let i=0;i<d.length;i+=4)s+=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];ok(s/(d.length/4)/255)}catch(e){ok(.3)}},v=el.tagName==='VIDEO';(v?el.readyState>=2:el.complete&&el.naturalWidth)?f():el.addEventListener(v?'loadeddata':'load',f,{once:true})})}
+async function wpApply(){const el=$('#wp');el.className='';el.style.background='';el.innerHTML='';if(WU){URL.revokeObjectURL(WU);WU=null}let l=.12;
+ if(W.t==='p'){const p=PR.find(x=>x.id===W.id)||PR[0];l=p.l;if(p.k===1){el.className='wb';el.innerHTML='<i></i><i></i><i></i>';el.style.background='#0f1030'}else if(p.k===2)el.className='wa';else el.style.background=p.bg}
+ else{const f=await dbg();if(!f){W.t='p';W.id='aurora';return wpApply()}WU=URL.createObjectURL(f);
+  if(W.t==='v'){const v=document.createElement('video');Object.assign(v,{src:WU,muted:true,loop:true,autoplay:true,playsInline:true});el.prepend(v);v.play().catch(()=>{});l=await lum(v)}
+  else{const i=new Image();i.className='im';i.src=WU;el.prepend(i);l=await lum(i)}}
+ setTone(l)}
+function wpOpen(){if($('#wps'))return;const o=document.createElement('div');o.className='ov';o.id='wps';
+ o.innerHTML=`<div class="mod" style="max-width:560px"><h3 style="margin:0 0 4px;font:800 20px Manrope,sans-serif;color:var(--text)">Hình nền</h3><div style="font-size:13px;color:var(--muted)">Màu chữ, kính mờ và biểu tượng tự đổi cho hợp với hình nền bạn chọn.</div>
+ <div class="wps-grid">${PR.map(p=>`<button class="wsw ${W.t==='p'&&W.id===p.id?'on':''}" data-w="p" data-id="${p.id}" style="background:${p.sw}"><small>${p.n}</small>${p.k?'<em>Động</em>':''}</button>`).join('')}</div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><label class="wbtn">${ico('image')} Ảnh / GIF<input type="file" accept="image/*" hidden data-w="fi"></label><label class="wbtn">${ico('play')} Video<input type="file" accept="video/*" hidden data-w="fv"></label></div>
+ <div class="wrow"><span>Độ tối nền</span><input type="range" min="0" max="70" value="${Math.round(W.dim*100)}" data-w="dim"></div>
+ <div class="wrow"><span>Độ mờ kính</span><input type="range" min="0" max="30" value="${W.blur}" data-w="blur"></div>
+ <div style="display:flex;justify-content:flex-end"><button class="top-action p" data-w="x">Xong</button></div></div>`;document.body.appendChild(o)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a="wp"]');if(a)return wpOpen();
+ const o=$('#wps');if(!o)return;if(e.target===o)return o.remove();const b=e.target.closest('[data-w]');if(!b)return;
+ if(b.dataset.w==='x')o.remove();else if(b.dataset.w==='p'){W.t='p';W.id=b.dataset.id;wsave();wpApply();o.querySelectorAll('.wsw').forEach(x=>x.classList.toggle('on',x===b))}});
+document.addEventListener('input',e=>{const w=e.target.dataset.w;if(w==='dim'){W.dim=e.target.value/100;setTone();wsave()}else if(w==='blur'){W.blur=+e.target.value;setTone();wsave()}});
+document.addEventListener('change',async e=>{const w=e.target.dataset.w,f=e.target.files&&e.target.files[0];if(!f||(w!=='fi'&&w!=='fv'))return;
+ if(f.size>300*1024*1024)return toast('File quá lớn (tối đa khoảng 300 MB)');
+ try{await dbs(f);W.t=w==='fv'?'v':'i';wsave();await wpApply();$('#wps')&&$('#wps').querySelectorAll('.wsw').forEach(x=>x.classList.remove('on'))}catch(x){toast('Không lưu được file hình nền')}e.target.value=''});
+wpApply();
 </script></body></html>
