@@ -335,7 +335,11 @@ button.opt:hover:not(.sel):not(.ok):not(.no){background-color:var(--surface-3)!i
 .upload-zone{background-color:var(--surface-2)!important;border-color:var(--line-strong)!important;color:var(--text)}.upload-zone:hover{background-color:var(--primary-soft)!important}
 .empty-state{background-color:var(--surface)!important;border-color:var(--line-strong)!important;color:var(--muted)}
 /* ===== THANH ĐIỀU HƯỚNG NỔI TRÊN DI ĐỘNG ===== */
-.dock-fab{display:none}
+.dock-fab,.dock-close{display:none}
+.dock-close{position:fixed;z-index:25;right:16px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 78px);width:38px;height:38px;min-height:0;padding:0;display:none;place-items:center;border-radius:50%;background-color:var(--sidebar)!important;border:1px solid var(--line-strong);-webkit-backdrop-filter:blur(var(--blur,18px));backdrop-filter:blur(var(--blur,18px));opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .25s,transform .3s}
+body.dock-open .dock-close{opacity:1;pointer-events:auto;transform:none}
+.dock-close svg{width:18px;height:18px;transform:rotate(90deg)}
+@media(max-width:720px){.dock-close{display:grid}}
 @media(max-width:720px){
 .sidebar{inset:auto auto max(12px,env(safe-area-inset-bottom)) 12px;width:calc(100% - 24px);height:68px;padding:0;border-radius:999px;border:1px solid var(--line-strong)!important;box-shadow:0 12px 32px rgba(0,0,0,.28)!important;overflow:hidden;transition:width .4s cubic-bezier(.32,.8,.28,1),height .4s cubic-bezier(.32,.8,.28,1)}
 .sidebar.mini{width:56px;height:56px}
@@ -632,8 +636,9 @@ wpApply();
 // ===== THANH ĐIỀU HƯỚNG NỔI (di động): thu gọn / mở rộng =====
 const MQ=matchMedia('(max-width:720px)');let DK='mini',DT=null;
 function dockSync(){const s=$('.sidebar');if(!s)return;if(!s.querySelector('.dock-fab'))s.insertAdjacentHTML('beforeend',`<button class="dock-fab" aria-label="Mở thanh điều hướng">${ico('home')}</button>`);s.classList.toggle('mini',DK==='mini')}
-function dock(open,ms){clearTimeout(DT);DK=open?'open':'mini';const s=$('.sidebar');if(s)s.classList.toggle('mini',!open);if(open&&ms)DT=setTimeout(()=>dock(false),ms)}
-addEventListener('scroll',()=>{if(MQ.matches)dock(true,800)},{passive:true,capture:true});
-document.addEventListener('click',e=>{if(!MQ.matches)return;if(e.target.closest('.dock-fab'))dock(true,2500);else if(e.target.closest('.sidebar'))dock(true,1500);else if(DK==='open')dock(false)});
+function dock(mode,ms){clearTimeout(DT);DK=mode;const s=$('.sidebar');if(s)s.classList.toggle('mini',mode==='mini');document.body.classList.toggle('dock-open',mode==='pin');if(mode==='open'&&ms)DT=setTimeout(()=>dock('mini'),ms)}
+addEventListener('scroll',()=>{if(MQ.matches&&DK!=='pin')dock('open',800)},{passive:true,capture:true});
+document.addEventListener('click',e=>{if(!MQ.matches)return;if(e.target.closest('.sidebar'))dock('pin');else if(e.target.closest('.dock-close'))dock('mini')});
+document.body.insertAdjacentHTML('beforeend','<button class="dock-close" aria-label="Thu gọn thanh điều hướng">'+ico('chevron')+'</button>');
 const _R=R;R=function(){_R.apply(this,arguments);dockSync()};dockSync();
 </script></body></html>
