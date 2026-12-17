@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>StudyFlow — Không gian ôn tập</title>
+<title>MEOWSTUDY — Không gian ôn tập</title>
 <meta name="theme-color" content="#191a33"><meta name="description" content="Không gian ôn tập thông minh: quản lý câu hỏi, luyện tập, flashcard và sao lưu dữ liệu.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
@@ -449,7 +449,7 @@ function R(){const d=D(),meta={
  },tabs=[['edit','Câu hỏi', 'edit'],['quick','Chọn đáp án','quick'],['prac','Luyện tập','practice'],['io','Nhập / Xuất','folder']],unanswered=d.qs.filter(q=>!q.a.length).length,ready=d.qs.length-unanswered,m=meta[V]||meta.edit;
  $('#app').innerHTML=`<div class="app-shell">
  <aside class="sidebar">
-  <div class="brand"><div class="brand-mark">${ico('spark')}</div><div><div class="brand-name">STUDYFLOW</div><span class="brand-caption">ÔN TẬP THÔNG MINH</span></div></div>
+  <div class="brand"><div class="brand-mark">${ico('spark')}</div><div><div class="brand-name">MEOWSTUDY</div><span class="brand-caption">ÔN TẬP THÔNG MINH</span></div></div>
   <div class="side-label">KHÔNG GIAN HỌC TẬP</div>
   <nav class="side-nav">${tabs.map(([k,n,ic])=>`<button data-a="tab" data-k="${k}" class="${V===k?'on':''}" ${V===k?'aria-current="page"':''}>${ico(ic)}<span>${n}</span></button>`).join('')}</nav>
   <div class="sidebar-spacer"></div>
