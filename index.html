@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="vi"><head><meta charset="utf-8">150<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MEOWSTUDY🐱</title>
 <meta name="theme-color" content="#191a33"><meta name="description" content="Không gian ôn tập thông minh: quản lý câu hỏi, luyện tập, flashcard và sao lưu dữ liệu.">
 <style>
@@ -472,7 +472,7 @@ function R(){const d=D(),meta={
 
 // ===== TAB: DANH SÁCH / TÌM KIẾM / SỬA CÂU HỎI =====
 function vEdit(){const d=D(),n=d.qs.filter(q=>!q.a.length).length,ready=d.qs.length-n;
- return `<div class="section-head"><div><h2>Danh sách câu hỏi</h2><p>Kho nội dung của bộ đề hiện tại, sẵn sàng để bạn ôn tập.</p></div><span class="section-count">${d.qs.length} mục</span></div>
+ return `<div class="section-head"><div><h2>Danh sách câu hỏi</h2><p>Kho nội dung của bộ đề hiện tại, sẵn sàng để bạn ôn tập.</p></div><span class="section-count">${d.qs.length} câu</span></div>
  <div class="filter-panel"><input id="sq" placeholder="Tìm nội dung câu hỏi hoặc đáp án…" value="${esc(F.q)}" aria-label="Tìm câu hỏi hoặc đáp án"><input id="sn" type="number" min="1" placeholder="Đến câu số…" value="${F.n||''}" aria-label="Tìm theo số câu"><select data-c="sf" aria-label="Lọc câu hỏi">${[['all','Tất cả câu hỏi'],['na','Chưa có đáp án'],['wr','Câu hay sai']].map(([k,t])=>`<option value="${k}" ${F.f===k?'selected':''}>${t}</option>`).join('')}</select><button class="p" data-a="add">${ico('plus')} Thêm câu hỏi</button></div>
  <div class="library-summary"><span class="summary-chip"><i class="mini-dot"></i><strong>${d.qs.length}</strong> tổng số câu</span><span class="summary-chip good"><i class="mini-dot"></i><strong>${ready}</strong> đã có đáp án</span><span class="summary-chip pending"><i class="mini-dot"></i><strong>${n}</strong> cần bổ sung đáp án</span></div>
  <div id="list" class="question-list"></div>`}
