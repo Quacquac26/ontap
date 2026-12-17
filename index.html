@@ -343,13 +343,13 @@ body.dock-open .dock-close{opacity:1;pointer-events:auto;transform:none}
 @media(max-width:720px){
 .sidebar{inset:auto auto max(12px,env(safe-area-inset-bottom)) 12px;width:calc(100% - 24px);height:68px;padding:0;border-radius:999px;border:1px solid var(--line-strong)!important;box-shadow:0 12px 32px rgba(0,0,0,.28)!important;overflow:hidden;transition:width .4s cubic-bezier(.32,.8,.28,1),height .4s cubic-bezier(.32,.8,.28,1)}
 .sidebar.mini{width:56px;height:56px}
-.side-nav{position:absolute;left:8px;top:6px;width:calc(100vw - 40px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;transition:opacity .3s .1s,transform .35s}
+.side-nav{position:absolute;left:68px;top:6px;width:calc(100vw - 100px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;transition:opacity .3s .1s,transform .35s}
 .sidebar.mini .side-nav{opacity:0;transform:scale(.9);pointer-events:none;visibility:hidden;transition:opacity .2s,transform .3s,visibility 0s .3s}
 .side-nav button{height:56px;border-radius:999px;font-size:10px;gap:2px;padding:4px 2px}
 .side-nav button svg{width:16px;height:16px;padding:6px}
-.dock-fab{display:grid;place-items:center;position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;border:0!important;border-radius:50%;background:transparent!important;box-shadow:none!important;color:var(--primary);opacity:0;pointer-events:none;transition:opacity .2s}
-.sidebar.mini .dock-fab{opacity:1;pointer-events:auto;transition:opacity .3s .15s}
-.dock-fab:hover{transform:none!important}.dock-fab svg{width:26px;height:26px}
+.dock-fab{display:grid;place-items:center;position:absolute;left:6px;top:50%;transform:translateY(-50%);width:56px;height:56px;min-height:0;padding:0;border:0!important;border-radius:50%;background-color:var(--primary-soft)!important;box-shadow:none!important;color:var(--primary);opacity:1;pointer-events:auto;transition:left .4s cubic-bezier(.32,.8,.28,1),background-color .3s}
+.sidebar.mini .dock-fab{left:0;background-color:transparent!important}
+.dock-fab:hover,.dock-fab:active{transform:translateY(-50%)!important}.dock-fab svg{width:26px;height:26px}
 .workspace{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 #toast{bottom:96px}
 }
@@ -638,7 +638,6 @@ const MQ=matchMedia('(max-width:720px)');let DK='mini',DT=null;
 function dockSync(){const s=$('.sidebar');if(!s)return;if(!s.querySelector('.dock-fab'))s.insertAdjacentHTML('beforeend',`<button class="dock-fab" aria-label="Mở thanh điều hướng">${ico('home')}</button>`);s.classList.toggle('mini',DK==='mini')}
 function dock(mode,ms){clearTimeout(DT);DK=mode;const s=$('.sidebar');if(s)s.classList.toggle('mini',mode==='mini');document.body.classList.toggle('dock-open',mode==='pin');if(mode==='open'&&ms)DT=setTimeout(()=>dock('mini'),ms)}
 addEventListener('scroll',()=>{if(MQ.matches&&DK!=='pin')dock('open',800)},{passive:true,capture:true});
-document.addEventListener('click',e=>{if(!MQ.matches)return;if(e.target.closest('.sidebar'))dock('pin');else if(e.target.closest('.dock-close'))dock('mini')});
-document.body.insertAdjacentHTML('beforeend','<button class="dock-close" aria-label="Thu gọn thanh điều hướng">'+ico('chevron')+'</button>');
+document.addEventListener('click',e=>{if(!MQ.matches)return;if(e.target.closest('.dock-fab'))dock(DK==='pin'?'mini':'pin');else if(e.target.closest('.sidebar'))dock('pin')});
 const _R=R;R=function(){_R.apply(this,arguments);dockSync()};dockSync();
 </script></body></html>
