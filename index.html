@@ -409,7 +409,14 @@ async function pdfLines(f){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs
  return out.filter(s=>s&&!/^(trang\s*)?\d+(\s*\/\s*\d+)?$/i.test(s)&&!(cnt[s]>=3&&s.length<80&&!/^[A-Ha-h][.):]/.test(s))).map(t=>({t,f:{}}))}
 
 // ===== TÁCH CÂU HỎI TỪ VĂN BẢN (Word / PDF / dán) =====
-function fromLines(L){const Q=[],qre=/^(?:câu|question|q)\s*(\d+)\s*[:.)\-–]?\s*(.*)$/i,nre=/^(\d+)\s*[.)]\s+(.+)$/,ore=/^([A-Ha-h])\s*[.):]\s*(.*)$/,
+function inl(x){const m=x.t.match(/^((?:câu|question|q)\s*\d+\s*[:.)\-–]?)\s*(.*)$/i)||x.t.match(/^(\d+\s*[.)])\s+(.+)$/);if(!m)return[x];
+ let r=m[2],a='';const am=r.match(/\s*(?:đáp án|dap an|đ\/a|answer|key)(?:\s*đúng)?\s*[:\-–]?\s*([A-Ha-h](?:\s*(?:,|;|&|\+|và)?\s*[A-Ha-h])*)\s*\.?\s*$/i);
+ if(am){a=am[1];r=r.slice(0,am.index)}
+ const ps=[];let from=0;for(const l of LET){const g=new RegExp('(^|[\\s,;?!:.])'+l+'[.):]\\s','g');g.lastIndex=from;const k=g.exec(r+' ');if(!k)break;const p=k.index+k[1].length;ps.push(p);from=p+2}
+ if(ps.length<2)return[x];
+ const o=ps.map((p,i)=>r.slice(p,ps[i+1]??r.length).replace(/^[A-H][.):]\s*/,'').trim().replace(/[,;.]+$/,'').trim());
+ return[{t:m[1]+' '+r.slice(0,ps[0]).trim(),f:x.f},...o.map((s,i)=>({t:LET[i]+'. '+s,f:x.f})),...(a?[{t:'Đáp án: '+a,f:{}}]:[])]}
+function fromLines(L){L=L.flatMap(inl);const Q=[],qre=/^(?:câu|question|q)\s*(\d+)\s*[:.)\-–]?\s*(.*)$/i,nre=/^(\d+)\s*[.)]\s+(.+)$/,ore=/^([A-Ha-h])\s*[.):]\s*(.*)$/,
  are=/^(?:đáp án|dap an|đ\/a|answer|key)(?:\s*đúng)?\s*[:\-–]?\s*([A-Ha-h](?:\s*[,;&+]?\s*(?:và\s*)?[A-Ha-h])*)\s*$/i;let c=null;
  for(const {t,f} of L){let m;
   const tp=t.match(/(\d+)\s*[-–:.)]?\s*([A-Ha-h])/g);
